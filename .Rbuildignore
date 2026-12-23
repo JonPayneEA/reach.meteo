@@ -3,3 +3,6 @@
 ^reach\.meteo\.Rproj$
 ^\.gitignore$
 ^\.Rproj\.user$
+^CONTRIBUTING\.md$
+^LICENSE\.md$
+^examples$

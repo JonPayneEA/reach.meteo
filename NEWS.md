@@ -1,3 +1,9 @@
+# reach.meteo (development version)
+
+* Import data.table. Without it `accumulate_ensemble()` and `compose_time_lagged_ensemble()`
+  stopped with "object not found" in the installed package.
+* Add the help pages.
+
 # reach.meteo 0.4.0
 
 - Added MOGREPS-UK nested dispatch discovery.
