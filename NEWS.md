@@ -1,3 +1,7 @@
+# reach.meteo 0.5.1
+
+* A product and an ensemble file print what they are, not their raw structure.
+
 # reach.meteo 0.5.0
 
 * The charts are drawn in the `reach.viz` style, which is now needed.

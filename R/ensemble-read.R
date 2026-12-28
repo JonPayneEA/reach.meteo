@@ -70,3 +70,15 @@ read_ensemble_file <- function(file, realisations = NULL) {
     class = "reach_meteo_ensemble_file"
   )
 }
+
+#' @export
+print.reach_meteo_ensemble_file <- function(x, ...) {
+  when <- function(time) format(time, "%Y-%m-%d %H:%M UTC", tz = "UTC")
+  cat("<reach.meteo ensemble file>\n")
+  cat("Variable:", x$variable, "\n")
+  cat("Forecast from:", when(x$forecast_reference_time), "\n")
+  cat("Valid at:", when(x$valid_time), paste0("(", x$lead_time_hours, " h ahead)"), "\n")
+  cat("Realisations:", length(x$realisations), "\n")
+  cat("File:", basename(x$source_file), "\n")
+  invisible(x)
+}

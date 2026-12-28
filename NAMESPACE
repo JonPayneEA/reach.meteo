@@ -2,6 +2,8 @@
 
 S3method(print,reach_meteo_catalogue)
 S3method(print,reach_meteo_dispatches)
+S3method(print,reach_meteo_ensemble_file)
+S3method(print,reach_meteo_product)
 S3method(print,reach_meteo_request)
 export(accumulate_ensemble)
 export(available_dispatches)
