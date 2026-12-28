@@ -1,4 +1,13 @@
-# reach.meteo (development version)
+# reach.meteo 0.5.0
+
+* The charts are drawn in the `reach.viz` style, which is now needed.
+* `plot_ensemble_series()` and `plot_ensemble_cumulative()` no longer lose members. They gave each
+  realisation a line type of its own and ran out after 13, so some of an 18-member ensemble was
+  not drawn. Members are now coloured by dispatch only.
+* Dispatches are listed in order of time. They were in order of their text, which put 1 September
+  before 31 August.
+* `plot_ensemble_summary()` has a key for its bands and lines.
+* `plot_member_availability()` counts from zero.
 
 * Import data.table. Without it `accumulate_ensemble()` and `compose_time_lagged_ensemble()`
   stopped with "object not found" in the installed package.
