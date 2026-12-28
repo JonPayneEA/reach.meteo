@@ -33,3 +33,12 @@ mogreps_uk <- function(variables = character()) {
     class = "reach_meteo_product"
   )
 }
+
+#' @export
+print.reach_meteo_product <- function(x, ...) {
+  cat("<reach.meteo product>\n")
+  cat("Product:", x$product_id, "\n")
+  cat("Bucket:", x$bucket, "\n")
+  cat("Variables:", if (length(x$variables)) paste(x$variables, collapse = ", ") else "all", "\n")
+  invisible(x)
+}
