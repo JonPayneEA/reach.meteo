@@ -4,14 +4,23 @@
 \alias{select_dispatches}
 \title{Select MOGREPS-UK dispatches}
 \usage{
-select_dispatches(x, coverage = c("latest", "latest_six"), dispatch = NULL)
+select_dispatches(
+  x,
+  coverage = c("latest", "latest_six"),
+  dispatch = NULL,
+  complete = TRUE
+)
 }
 \arguments{
 \item{x}{Dispatches returned by \code{\link[=available_dispatches]{available_dispatches()}}.}
 
 \item{coverage}{Either \code{latest} or \code{latest_six}.}
 
-\item{dispatch}{Optional explicit dispatch times.}
+\item{dispatch}{Optional explicit dispatch times. They are not checked.}
+
+\item{complete}{\code{TRUE} to take only forecasts that are all there, so \code{latest} is the newest whole
+one. A forecast is uploaded over an hour or two, and the newest may be missing or hold only its
+first hours. \code{FALSE} takes any that have begun.}
 }
 \value{
 A selected dispatch object.

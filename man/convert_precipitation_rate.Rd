@@ -24,5 +24,5 @@ convert_precipitation_rate(
 A copy with \code{rate_mm_per_hour}.
 }
 \description{
-Convert precipitation rate to millimetres per hour
+Takes \verb{m s-1}, which MOGREPS-UK gives, \verb{kg m-2 s-1} and \verb{mm h-1}.
 }

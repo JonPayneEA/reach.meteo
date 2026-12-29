@@ -21,7 +21,7 @@
   xml2::xml_text(child)
 }
 
-.list_s3_objects <- function(endpoint, prefix, max_keys = 1000L) {
+.list_s3_objects <- function(endpoint, prefix, max_keys = 1000L, all_pages = TRUE) {
   pages <- list()
   continuation_token <- NULL
 
@@ -60,7 +60,7 @@
     truncated_node <- xml2::xml_find_first(document, ".//*[local-name()='IsTruncated']")
     truncated <- !inherits(truncated_node, "xml_missing") &&
       identical(tolower(xml2::xml_text(truncated_node)), "true")
-    if (!truncated) break
+    if (!truncated || !all_pages) break
 
     token_node <- xml2::xml_find_first(document, ".//*[local-name()='NextContinuationToken']")
     if (inherits(token_node, "xml_missing")) {

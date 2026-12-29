@@ -1,3 +1,12 @@
+# reach.meteo 0.6.0
+
+* `select_dispatches()` takes the newest forecast that is all there. It took the clock's latest hour,
+  which was not there yet, or held only its first few hours. `complete = FALSE` takes a part-uploaded
+  one.
+* `convert_precipitation_rate()` takes `m s-1`, the unit MOGREPS-UK gives. It refused real files.
+* `read_ensemble_file()` gives a downloaded file its forecast start time, which was missing: it was
+  looked for in the folder's name, and `download_data()` names folders differently.
+
 # reach.meteo 0.5.1
 
 * A product and an ensemble file print what they are, not their raw structure.
