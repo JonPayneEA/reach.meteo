@@ -50,7 +50,8 @@
         size_bytes = as.numeric(vapply(nodes, .read_xml_child, character(1), child_name = "Size")),
         last_modified = as.POSIXct(
           vapply(nodes, .read_xml_child, character(1), child_name = "LastModified"),
-          tz = "UTC"
+          # Without the format, the T in the middle loses the time of day.
+          format = "%Y-%m-%dT%H:%M:%OS", tz = "UTC"
         )
       )
       data.table::setnames(page_dt, "object_key", "key")

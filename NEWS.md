@@ -1,3 +1,8 @@
+# reach.meteo 0.6.1
+
+* `catalogue()` gives the time each file was last changed. It gave the date only, so every file was dated
+  midnight.
+
 # reach.meteo 0.6.0
 
 * `select_dispatches()` takes the newest forecast that is all there. It took the clock's latest hour,
