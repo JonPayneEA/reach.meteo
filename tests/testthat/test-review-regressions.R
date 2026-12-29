@@ -31,7 +31,7 @@ test_that("the latest forecast is the newest that is all there", {
     asked <<- c(asked, prefix)
     hour <- as.integer(sub(".*/T(\\d{2})00Z/.*", "\\1", prefix, perl = TRUE))
     there <- hour != 9 && (!grepl("PT0126H00M", prefix) || !hour %in% c(5, 8))
-    data.table::data.table(object = character(there))
+    data.table::data.table(object = rep("file", there))
   })
   hour <- function(d) as.integer(format(d$records$dispatch, "%H", tz = "UTC"))
   expect_equal(hour(select_dispatches(x)), 7)
