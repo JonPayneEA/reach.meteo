@@ -44,3 +44,14 @@ test_that("the latest forecast is the newest that is all there", {
   x$records <- x$records[1:3]
   expect_error(select_dispatches(x, "latest_six"), "Only 3 of the 6")
 })
+
+# Guard: every file was dated midnight
+test_that("the store's listing keeps the time each file was last changed", {
+  listing <- paste0(
+    "<ListBucketResult><IsTruncated>false</IsTruncated><Contents><Key>a.nc</Key><Size>12</Size>",
+    "<LastModified>2026-12-29T01:02:03.000Z</LastModified></Contents></ListBucketResult>")
+  httr2::local_mocked_responses(list(httr2::response(body = charToRaw(listing))))
+  files <- reach.meteo:::.list_s3_objects("https://example.com", "a")
+  expect_equal(files$key, "a.nc")
+  expect_equal(files$last_modified, as.POSIXct("2026-12-29 01:02:03", tz = "UTC"))
+})
