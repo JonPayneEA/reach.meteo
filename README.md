@@ -701,7 +701,7 @@ rate_dt <- convert_precipitation_rate(
 )
 ```
 
-Recognised `kg m-2 s-1` values are converted to `mm h-1`. Unknown units cause an error by default so values are not silently relabelled.
+`m s-1`, the unit MOGREPS-UK gives, and `kg m-2 s-1` are converted to `mm h-1`. Unknown units cause an error by default so values are not silently relabelled.
 
 ## Plot the 18 member rate series
 

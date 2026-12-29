@@ -31,15 +31,14 @@
   filename <- basename(path)
   valid_text <- sub("^([0-9]{8}T[0-9]{4}Z).*$", "\\1", filename)
   lead <- stringr::str_match(filename, "PT([0-9]{4})H([0-9]{2})M")
-  dispatch <- stringr::str_match(path, "uk-ensemble/([0-9]{4})/([0-9]{2})/([0-9]{2})/T([0-9]{4})Z/")
+  valid_time <- as.POSIXct(valid_text, format = "%Y%m%dT%H%MZ", tz = "UTC")
+  lead_time_hours <- as.numeric(lead[, 2L]) + as.numeric(lead[, 3L]) / 60
   list(
     source_file = path,
-    valid_time = as.POSIXct(valid_text, format = "%Y%m%dT%H%MZ", tz = "UTC"),
-    lead_time_hours = as.numeric(lead[, 2L]) + as.numeric(lead[, 3L]) / 60,
-    forecast_reference_time = as.POSIXct(
-      paste0(dispatch[, 2L], dispatch[, 3L], dispatch[, 4L], "T", dispatch[, 5L], "Z"),
-      format = "%Y%m%dT%H%MZ", tz = "UTC"
-    ),
+    valid_time = valid_time,
+    lead_time_hours = lead_time_hours,
+    # The file's name gives both times, so the folder it was saved in does not matter.
+    forecast_reference_time = valid_time - lead_time_hours * 3600,
     variable = sub("^[0-9]{8}T[0-9]{4}Z-PT[0-9]{4}H[0-9]{2}M-", "", filename)
   )
 }

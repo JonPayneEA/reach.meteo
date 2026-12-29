@@ -14,6 +14,8 @@
 
 #' Convert precipitation rate to millimetres per hour
 #'
+#' Takes `m s-1`, which MOGREPS-UK gives, `kg m-2 s-1` and `mm h-1`.
+#'
 #' @param x Ensemble data containing `value` and `units`.
 #' @param value_column Source value column.
 #' @param unit_column Source unit column.
@@ -31,13 +33,15 @@ convert_precipitation_rate <- function(
   units <- tolower(gsub("\\s+", " ", trimws(data_dt[[unit_column]])))
   per_second <- grepl("kg.*m-?2.*s-?1|kg/m\\^?2/s|kg m\\^-2 s\\^-1", units)
   mm_per_hour <- grepl("mm.*h-?1|mm/h|mm h\\^-1", units)
-  recognised <- per_second | mm_per_hour
+  metres <- grepl("^m( s-1| s\\^-1|/s)$", units)
+  recognised <- per_second | mm_per_hour | metres
   if (unknown == "error" && any(!recognised | is.na(recognised))) {
     bad <- unique(data_dt[[unit_column]][!recognised | is.na(recognised)])
     stop("Unrecognised precipitation units: ", paste(bad, collapse = ", "), call. = FALSE)
   }
   converted <- as.numeric(data_dt[[value_column]])
   converted[per_second] <- converted[per_second] * 3600
+  converted[metres] <- converted[metres] * 3.6e6
   data.table::set(data_dt, j = "rate_mm_per_hour", value = converted)
   data_dt[]
 }

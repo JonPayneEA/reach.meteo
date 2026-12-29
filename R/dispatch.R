@@ -58,10 +58,14 @@ available_dispatches <- function(product, lookback_days = 2, quiet = FALSE) {
 #'
 #' @param x Dispatches returned by [available_dispatches()].
 #' @param coverage Either `latest` or `latest_six`.
-#' @param dispatch Optional explicit dispatch times.
+#' @param dispatch Optional explicit dispatch times. They are not checked.
+#' @param complete `TRUE` to take only forecasts that are all there, so `latest` is the newest whole
+#'   one. A forecast is uploaded over an hour or two, and the newest may be missing or hold only its
+#'   first hours. `FALSE` takes any that have begun.
 #' @return A selected dispatch object.
 #' @export
-select_dispatches <- function(x, coverage = c("latest", "latest_six"), dispatch = NULL) {
+select_dispatches <- function(x, coverage = c("latest", "latest_six"), dispatch = NULL,
+                              complete = TRUE) {
   if (!inherits(x, "reach_meteo_dispatches")) stop("x must be dispatches.", call. = FALSE)
   records_dt <- data.table::copy(x$records)
 
@@ -72,7 +76,21 @@ select_dispatches <- function(x, coverage = c("latest", "latest_six"), dispatch 
     coverage <- match.arg(coverage)
     count <- if (coverage == "latest") 1L else 6L
     data.table::setorderv(records_dt, "dispatch")
-    records_dt <- tail(records_dt, count)
+    # Newest first, stopping once there are enough, so few listings are asked for.
+    found <- integer()
+    for (i in rev(seq_len(nrow(records_dt)))) {
+      if (length(found) == count) break
+      if (.dispatch_uploaded(x$product, records_dt$dispatch[i], records_dt$prefix[i], complete)) {
+        found <- c(i, found)
+      }
+    }
+    if (length(found) < count) {
+      stop("Only ", length(found), " of the ", count, " forecasts asked for are there",
+           if (complete) " in full" else "", ". Look further back with lookback_days",
+           if (complete) ", or take part-uploaded ones with complete = FALSE" else "", ".",
+           call. = FALSE)
+    }
+    records_dt <- records_dt[found]
   }
   if (!nrow(records_dt)) stop("No dispatches matched the selection.", call. = FALSE)
   structure(
@@ -86,4 +104,14 @@ print.reach_meteo_dispatches <- function(x, ...) {
   cat("<reach.meteo dispatches>\n")
   print(x$records)
   invisible(x)
+}
+
+# Whether a forecast has been uploaded: its last hour, T+126, for all of it; anything at all
+# otherwise. The hours are uploaded in order.
+.dispatch_uploaded <- function(product, dispatch, prefix, complete) {
+  if (complete) {
+    prefix <- paste0(prefix, format(dispatch + 126 * 3600, "%Y%m%dT%H%MZ", tz = "UTC"),
+                     "-PT0126H00M")
+  }
+  nrow(.list_s3_objects(product$endpoint, prefix, max_keys = 1L, all_pages = FALSE)) > 0L
 }
